@@ -1,6 +1,3 @@
-// HK Practice Tool - Main Controller MonoBehaviour
-// Uses Hollow Knight's native UnityEngine.UI elements, game Font/Text engine,
-// GameMap room layout, and GameManager.BeginSceneTransition for optimized area switching.
 
 using System;
 using System.Collections;
@@ -15,7 +12,6 @@ namespace HKPracticeTool
 {
     public class PracticeToolController : MonoBehaviour
     {
-        // ── State ─────────────────────────────────────────────────────────────
         private bool _menuOpen = false;
         private bool _isLoading = false;
         private bool _uiBuilt = false;
@@ -24,12 +20,10 @@ namespace HKPracticeTool
         private bool _prevCursorVisible = false;
         private CursorLockMode _prevCursorLock = CursorLockMode.None;
 
-        // Pending post-transition warp (when clicking a specific spot inside a room)
         private bool _hasPendingWarp = false;
         private string _pendingScene = null;
         private Vector2 _pendingNormalizedPos = new Vector2(0.5f, 0.5f);
 
-        // ── Native HK UI Objects ──────────────────────────────────────────────
         private GameObject _canvasGo;
         private Canvas _canvas;
         private RectTransform _panelRt;
@@ -43,19 +37,17 @@ namespace HKPracticeTool
         private GameObject _mapViewGo;
         private GameObject _listViewGo;
         private RectTransform _listContentRt;
-        private int _selectedTab = 0; // 0 = World Map, 1+ = Special Areas (Godhome, White Palace, etc.)
+        private int _selectedTab = 0;
 
         private Font _hkFont;
         private Material _hkFontMat;
         private Sprite _whiteSprite;
 
-        // Map zoom & pan
         private float _mapZoom = 1.0f;
         private Vector2 _mapPan = Vector2.zero;
         private bool _isDraggingMap = false;
         private Vector2 _lastMousePos;
 
-        // Discovered rooms from GameMap + fallback
         private List<MapRoomNode> _worldMapRooms = new List<MapRoomNode>();
         private readonly List<GameObject> _spawnedMapButtons = new List<GameObject>();
         private readonly List<GameObject> _spawnedListButtons = new List<GameObject>();
@@ -63,7 +55,6 @@ namespace HKPracticeTool
 
         private static readonly List<RegionGroup> SPECIAL_REGIONS = BuildSpecialRegions();
 
-        // ── Lifecycle ─────────────────────────────────────────────────────────
         private void Awake()
         {
             Logger.Log("[PTController] Awake");
@@ -140,7 +131,6 @@ namespace HKPracticeTool
             }
         }
 
-        // ── Native UI Construction ────────────────────────────────────────────
         private void TryInitNativeUI()
         {
             if (_uiBuilt) return;
@@ -149,7 +139,6 @@ namespace HKPracticeTool
             {
                 GrabGameFontAndSprites();
 
-                // Ensure an EventSystem exists so UnityEngine.UI Buttons/Clicks work
                 if (EventSystem.current == null)
                 {
                     var esGo = new GameObject("HKPracticeTool_EventSystem");
@@ -158,7 +147,6 @@ namespace HKPracticeTool
                     esGo.AddComponent<StandaloneInputModule>();
                 }
 
-                // Create dedicated top-level Canvas styled like HK's UIManager canvas
                 _canvasGo = new GameObject("HKPracticeTool_Canvas");
                 DontDestroyOnLoad(_canvasGo);
 
@@ -173,14 +161,12 @@ namespace HKPracticeTool
 
                 _canvasGo.AddComponent<GraphicRaycaster>();
 
-                // Full-screen dimmer (matches UIManager modalDimmer look)
                 var dimmerGo = CreateUIObj("Dimmer", _canvasGo.transform);
                 StretchFull(dimmerGo.GetComponent<RectTransform>());
                 var dimmerImg = dimmerGo.AddComponent<Image>();
                 dimmerImg.sprite = _whiteSprite;
                 dimmerImg.color = new Color(0.02f, 0.02f, 0.04f, 0.78f);
 
-                // Main window container
                 var winGo = CreateUIObj("MainPanel", _canvasGo.transform);
                 _panelRt = winGo.GetComponent<RectTransform>();
                 _panelRt.anchorMin = new Vector2(0.06f, 0.06f);
@@ -196,7 +182,6 @@ namespace HKPracticeTool
                 winOutline.effectColor = new Color(0.75f, 0.68f, 0.52f, 0.55f);
                 winOutline.effectDistance = new Vector2(2f, -2f);
 
-                // Header bar
                 var headerGo = CreateUIObj("Header", _panelRt);
                 var headerRt = headerGo.GetComponent<RectTransform>();
                 headerRt.anchorMin = new Vector2(0f, 0.91f);
@@ -208,7 +193,6 @@ namespace HKPracticeTool
                     new Color(0.95f, 0.90f, 0.75f, 1f));
                 StretchFull(_titleText.GetComponent<RectTransform>());
 
-                // Close button (top-right)
                 var closeBtn = CreateHKButton("CloseBtn", headerRt, "CLOSE [ENTER]", 18,
                     new Color(0.16f, 0.12f, 0.14f, 0.95f),
                     delegate { if (_menuOpen) ToggleMenu(); });
@@ -218,7 +202,6 @@ namespace HKPracticeTool
                 closeRt.offsetMin = Vector2.zero;
                 closeRt.offsetMax = Vector2.zero;
 
-                // Tab bar (World Map + Special Areas)
                 var tabBarGo = CreateUIObj("TabBar", _panelRt);
                 var tabBarRt = tabBarGo.GetComponent<RectTransform>();
                 tabBarRt.anchorMin = new Vector2(0f, 0.84f);
@@ -243,7 +226,6 @@ namespace HKPracticeTool
                         delegate { SwitchTab(tabIdx); });
                 }
 
-                // Body area
                 var bodyGo = CreateUIObj("Body", _panelRt);
                 var bodyRt = bodyGo.GetComponent<RectTransform>();
                 bodyRt.anchorMin = new Vector2(0f, 0.08f);
@@ -251,7 +233,6 @@ namespace HKPracticeTool
                 bodyRt.offsetMin = new Vector2(16f, 4f);
                 bodyRt.offsetMax = new Vector2(-16f, -4f);
 
-                // ── World Map Viewport ──
                 _mapViewGo = CreateUIObj("MapView", bodyRt);
                 StretchFull(_mapViewGo.GetComponent<RectTransform>());
                 var mapBg = _mapViewGo.AddComponent<Image>();
@@ -267,7 +248,6 @@ namespace HKPracticeTool
                 _mapContentRt.sizeDelta = new Vector2(2400f, 1600f);
                 _mapContentRt.anchoredPosition = Vector2.zero;
 
-                // Zoom controls inside map viewport
                 var zoomInBtn = CreateHKButton("ZoomIn", _mapViewportRt, "+", 24,
                     new Color(0.14f, 0.14f, 0.20f, 0.9f),
                     delegate { SetMapZoom(_mapZoom * 1.25f); });
@@ -295,7 +275,6 @@ namespace HKPracticeTool
                 rsRt.offsetMin = Vector2.zero;
                 rsRt.offsetMax = Vector2.zero;
 
-                // ── Special Areas List View (ScrollRect) ──
                 _listViewGo = CreateUIObj("ListView", bodyRt);
                 StretchFull(_listViewGo.GetComponent<RectTransform>());
                 var listBg = _listViewGo.AddComponent<Image>();
@@ -332,7 +311,6 @@ namespace HKPracticeTool
 
                 _listViewGo.SetActive(false);
 
-                // Footer bar
                 var footerGo = CreateUIObj("Footer", _panelRt);
                 var footerRt = footerGo.GetComponent<RectTransform>();
                 footerRt.anchorMin = new Vector2(0f, 0f);
@@ -368,7 +346,6 @@ namespace HKPracticeTool
 
         private void GrabGameFontAndSprites()
         {
-            // Grab the exact Font and Material used by HK's native UI Text components
             var uiTexts = Resources.FindObjectsOfTypeAll<Text>();
             for (int i = 0; i < uiTexts.Length; i++)
             {
@@ -404,7 +381,6 @@ namespace HKPracticeTool
                 _hkFont = Resources.GetBuiltinResource<Font>("Arial.ttf");
             }
 
-            // Create a crisp 4x4 white sprite for UI panels/room blocks
             var tex = new Texture2D(4, 4);
             var cols = new Color[16];
             for (int i = 0; i < cols.Length; i++) cols[i] = Color.white;
@@ -413,7 +389,6 @@ namespace HKPracticeTool
             _whiteSprite = Sprite.Create(tex, new Rect(0f, 0f, 4f, 4f), new Vector2(0.5f, 0.5f));
         }
 
-        // ── World Map Population (reads directly from HK's GameMap) ───────────
         private void PopulateWorldMap()
         {
             for (int i = 0; i < _spawnedMapButtons.Count; i++)
@@ -429,7 +404,6 @@ namespace HKPracticeTool
                 BuildFallbackWorldMapRooms();
             }
 
-            // Compute bounding box of all map rooms to fit cleanly into _mapContentRt
             float minX = float.MaxValue, maxX = float.MinValue;
             float minY = float.MaxValue, maxY = float.MinValue;
             for (int i = 0; i < _worldMapRooms.Count; i++)
@@ -516,7 +490,6 @@ namespace HKPracticeTool
                         if (seenScenes.Contains(sceneName))
                             continue;
 
-                        // Check if this child has a SpriteRenderer or MeshRenderer for bounds
                         Vector2 size = new Vector2(1.2f, 0.8f);
                         SpriteRenderer sr = child.GetComponent<SpriteRenderer>();
                         if (sr != null && sr.bounds.size.x > 0.01f && sr.bounds.size.y > 0.01f)
@@ -550,7 +523,6 @@ namespace HKPracticeTool
 
         private void BuildFallbackWorldMapRooms()
         {
-            // Approximate Hallownest layout when GameMap isn't instantiated yet (e.g., on Main Menu)
             AddFallbackArea("Howling Cliffs", new Color(0.52f, 0.50f, 0.56f, 0.9f), -12f, 10f, new string[] {
                 "Cliffs_01", "Cliffs_02", "Cliffs_03", "Cliffs_04", "Cliffs_05", "Cliffs_06"
             });
@@ -646,7 +618,6 @@ namespace HKPracticeTool
             room.ButtonImage = img;
             room.ButtonRt = rt;
 
-            // Click handler: compute normalized click point inside room rect and teleport
             MapRoomNode captured = room;
             btn.onClick.AddListener(delegate
             {
@@ -661,7 +632,6 @@ namespace HKPracticeTool
                 TeleportToScene(captured.SceneName, norm);
             });
 
-            // Hover tooltip via EventTrigger
             var trigger = go.AddComponent<EventTrigger>();
             var enterEntry = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
             enterEntry.callback.AddListener(delegate
@@ -692,7 +662,6 @@ namespace HKPracticeTool
             }
         }
 
-        // ── Tab & List View ───────────────────────────────────────────────────
         private void SwitchTab(int tabIdx)
         {
             _selectedTab = tabIdx;
@@ -728,7 +697,6 @@ namespace HKPracticeTool
             }
         }
 
-        // ── Map Pan & Zoom ────────────────────────────────────────────────────
         private void HandleMapNavigation()
         {
             if (_mapViewGo == null || !_mapViewGo.activeInHierarchy) return;
@@ -773,7 +741,6 @@ namespace HKPracticeTool
             _mapContentRt.anchoredPosition = _mapPan;
         }
 
-        // ── Teleport (Native HK Scene Transition) ─────────────────────────────
         private void TeleportToScene(string sceneName, Vector2 normalizedRoomPos)
         {
             if (_isLoading || string.IsNullOrEmpty(sceneName)) return;
@@ -781,10 +748,8 @@ namespace HKPracticeTool
             string currentScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
             Logger.Log("[PTController] Teleport requested: " + sceneName + " (current=" + currentScene + ")");
 
-            // Close menu and unpause first
             if (_menuOpen) ToggleMenu();
 
-            // Same scene already loaded -> warp directly without reloading!
             if (string.Equals(currentScene, sceneName, StringComparison.OrdinalIgnoreCase))
             {
                 WarpInCurrentScene(normalizedRoomPos);
@@ -792,8 +757,6 @@ namespace HKPracticeTool
                 return;
             }
 
-            // Different scene -> use GameManager.instance.BeginSceneTransition to preserve
-            // HK's exact area-switching optimizations (async load, unload unused assets, audio, camera, tilemap).
             if (GameManager.instance != null)
             {
                 _isLoading = true;
@@ -817,7 +780,6 @@ namespace HKPracticeTool
             }
             else
             {
-                // Fallback if on title screen before GameManager is active
                 StartCoroutine(FallbackLoadScene(sceneName));
             }
         }
@@ -847,12 +809,9 @@ namespace HKPracticeTool
 
         private IEnumerator WarpAfterSceneReady(Vector2 normalizedPos)
         {
-            // Wait a couple frames so HeroController & TransitionPoints finish scene init
             yield return null;
             yield return null;
 
-            // Only adjust position if HeroController ended up at (0,0) because "left1" didn't exist,
-            // OR if user clicked a non-center spot
             if (HeroController.instance != null)
             {
                 WarpInCurrentScene(normalizedPos);
@@ -863,7 +822,6 @@ namespace HKPracticeTool
         {
             if (HeroController.instance == null) return;
 
-            // Prefer a safe TransitionPoint if one exists, or compute from scene tilemap bounds
             Vector3 targetPos = HeroController.instance.transform.position;
             bool foundPos = false;
 
@@ -876,7 +834,6 @@ namespace HKPracticeTool
                     float x = Mathf.Clamp(normalizedPos.x * w, 3f, w - 3f);
                     float y = Mathf.Clamp(normalizedPos.y * h, 3f, h - 3f);
 
-                    // Raycast down on Terrain layer (layer 8 in HK) to land on solid floor
                     int terrainMask = 1 << 8;
                     RaycastHit2D hit = Physics2D.Raycast(new Vector2(x, y + 4f), Vector2.down, h, terrainMask);
                     if (hit.collider != null)
@@ -907,7 +864,6 @@ namespace HKPracticeTool
             }
         }
 
-        // ── UI Factory Helpers ────────────────────────────────────────────────
         private GameObject CreateUIObj(string name, Transform parent)
         {
             var go = new GameObject(name);
@@ -973,7 +929,6 @@ namespace HKPracticeTool
             Logger.Log("[PTController] " + msg);
         }
 
-        // ── Special Regions (non-GameMap scenes) ──────────────────────────────
         private static List<RegionGroup> BuildSpecialRegions()
         {
             return new List<RegionGroup>
