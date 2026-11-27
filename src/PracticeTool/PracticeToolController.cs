@@ -759,6 +759,13 @@ namespace HKPracticeTool
 
             if (GameManager.instance != null)
             {
+                if (GameManager.instance.IsInSceneTransition)
+                {
+                    Logger.Log("[PTController] Teleport ignored: GameManager is already in scene transition.");
+                    SetStatus("Already transitioning...");
+                    return;
+                }
+
                 _isLoading = true;
                 _hasPendingWarp = true;
                 _pendingScene = sceneName;
@@ -770,17 +777,45 @@ namespace HKPracticeTool
                     EntryGateName = "left1",
                     EntryDelay = 0f,
                     Visualization = GameManager.SceneLoadVisualizations.Default,
-                    AlwaysUnloadUnusedAssets = true,
-                    WaitForSceneTransitionCameraFade = true,
-                    PreventCameraFadeOut = false
+                    AlwaysUnloadUnusedAssets = false,
+                    WaitForSceneTransitionCameraFade = false,
+                    PreventCameraFadeOut = true
                 };
 
-                GameManager.instance.BeginSceneTransition(info);
-                Logger.Log("[PTController] BeginSceneTransition invoked for " + sceneName);
+                try
+                {
+                    Logger.Log("[PTController] Calling BeginSceneTransition for " + sceneName +
+                        " (gameState=" + GameManager.instance.gameState + ")");
+                    GameManager.instance.BeginSceneTransition(info);
+                    StartCoroutine(LoadingTimeoutGuard(sceneName));
+                }
+                catch (Exception ex)
+                {
+                    _isLoading = false;
+                    _hasPendingWarp = false;
+                    Logger.LogError("[PTController] BeginSceneTransition threw for " + sceneName, ex);
+                    SetStatus("Teleport failed: " + ex.Message);
+                }
             }
             else
             {
                 StartCoroutine(FallbackLoadScene(sceneName));
+            }
+        }
+
+        private IEnumerator LoadingTimeoutGuard(string sceneName)
+        {
+            float elapsed = 0f;
+            while (_isLoading && elapsed < 8f)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                yield return null;
+            }
+            if (_isLoading)
+            {
+                Logger.Log("[PTController] WARNING: Scene load timed out for " + sceneName + " - resetting _isLoading");
+                _isLoading = false;
+                _hasPendingWarp = false;
             }
         }
 
@@ -809,12 +844,21 @@ namespace HKPracticeTool
 
         private IEnumerator WarpAfterSceneReady(Vector2 normalizedPos)
         {
-            yield return null;
+            float waited = 0f;
+            while (GameManager.instance != null && GameManager.instance.IsInSceneTransition && waited < 3f)
+            {
+                waited += Time.unscaledDeltaTime;
+                yield return null;
+            }
             yield return null;
 
             if (HeroController.instance != null)
             {
                 WarpInCurrentScene(normalizedPos);
+            }
+            else
+            {
+                Logger.Log("[PTController] WarpAfterSceneReady: HeroController.instance is null");
             }
         }
 
