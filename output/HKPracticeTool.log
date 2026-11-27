@@ -1,22 +1,26 @@
-[11/27/2026 2:38:06 PM] HK Practice Tool log started
-[14:38:06.461] [HKPracticeTool] Entrypoint.Main() called - bootstrapping...
-[14:38:07.125] [PTController] Awake
-[14:38:07.127] [HKPracticeTool] Bootstrap complete.
-[14:38:07.155] [PTController] Start
-[14:38:07.437] [PTController] Native HK UnityEngine.UI canvas built.
-[14:38:22.906] [PTController] Scene loaded: Knight_Pickup
-[14:38:42.044] [PTController] Scene loaded: Ruins2_08
-[14:39:05.437] [PTController] Read 347 rooms from GameMap.
-[14:39:05.592] [PTController] Loaded 347 map rooms
-[14:39:05.594] [PTController] Menu opened
-[14:39:17.478] [PTController] Teleport requested: Mines_29 (current=Ruins2_08)
-[14:39:17.489] [PTController] Menu closed
-[14:39:17.501] [PTController] BeginSceneTransition invoked for Mines_29
-[14:39:22.658] [PTController] Scene loaded: Mines_29
-[14:39:23.429] [PTController] Hero positioned at (13.2, 55.4, 0.0)
-[14:39:48.393] [PTController] Menu opened
-[14:39:56.927] [PTController] Teleport requested: GG_Hornet_2 (current=Mines_29)
-[14:39:56.932] [PTController] Menu closed
-[14:39:56.937] [PTController] BeginSceneTransition invoked for GG_Hornet_2
-[14:40:04.287] [PTController] Scene loaded: GG_Hornet_2
-[14:40:04.826] [PTController] Hero positioned at (34.0, 28.5, 0.0)
+[11/27/2026 3:29:55 PM] HK Practice Tool log started
+[15:29:55.659] [HKPracticeTool] Entrypoint.Main() called - bootstrapping...
+[15:29:55.665] [PTController] Awake (headless terminal mode)
+[15:29:55.666] [HKPracticeTool] Bootstrap complete.
+[15:29:55.672] [PTController] Start
+[15:30:37.739] [PTController] Teleport requested: Town (current=Ruins2_08)
+[15:30:37.742] [PTController] Calling BeginSceneTransition for Town (gameState=PLAYING)
+[15:30:40.354] [PTController] Scene loaded: Town
+[15:30:40.547] [PTController] Hero positioned at (131.5, 11.5, 0.0)
+[15:30:59.717] [PTController] Teleport requested: Mines_01 (current=Town)
+[15:30:59.718] [PTController] Calling BeginSceneTransition for Mines_01 (gameState=PLAYING)
+[15:31:02.018] [PTController] Scene loaded: Mines_01
+[15:31:02.235] [PTController] Hero positioned at (16.0, 11.5, 0.0)
+[15:32:36.162] [PTController] Teleport requested: GG_Atrium (current=Mines_01)
+[15:32:36.165] [PTController] Calling BeginSceneTransition for GG_Atrium (gameState=PLAYING)
+[15:32:40.371] [PTController] Scene loaded: GG_Atrium
+[15:32:40.618] [PTController] Hero positioned at (95.0, 46.5, 0.0)
+[15:32:57.609] [PTController] Teleport requested: Fungus3_01 (current=GG_Atrium)
+[15:32:57.612] [PTController] Calling BeginSceneTransition for Fungus3_01 (gameState=ENTERING_LEVEL)
+[15:33:00.274] [PTController] Scene loaded: Fungus3_01
+[15:33:00.564] [PTController] Hero positioned at (16.5, 41.4, 0.0)
+[15:35:45.371] [PTController] Teleport requested: Ruins1_01 (current=Fungus3_01)
+[15:35:45.373] [PTController] Calling BeginSceneTransition for Ruins1_01 (gameState=PLAYING)
+[15:35:47.827] [PTController] Scene loaded: Ruins1_01
+[15:35:48.035] [PTController] Hero positioned at (64.5, 17.5, 0.0)
+[15:36:02.794] [PTController] Scene loaded: Ruins1_02

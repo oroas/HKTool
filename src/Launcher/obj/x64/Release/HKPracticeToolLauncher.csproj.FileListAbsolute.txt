@@ -1,3 +1,6 @@
 C:\Users\USBhp8g22H2\Downloads\Programming folders\Hollow-Knight-f44rf3ffddvg\HKPracticeTool\src\Launcher\obj\x64\Release\HKPracticeToolLauncher.csprojResolveAssemblyReference.cache
 C:\Users\USBhp8g22H2\Downloads\Programming folders\Hollow-Knight-f44rf3ffddvg\HKPracticeTool\output\HKPracticeToolLauncher.exe
 C:\Users\USBhp8g22H2\Downloads\Programming folders\Hollow-Knight-f44rf3ffddvg\HKPracticeTool\src\Launcher\obj\x64\Release\HKPracticeToolLauncher.exe
+C:\Users\USBhp8g22H2\Downloads\Programming folders\HKPracticeTool\output\HKPracticeToolLauncher.exe
+C:\Users\USBhp8g22H2\Downloads\Programming folders\HKPracticeTool\src\Launcher\obj\x64\Release\HKPracticeToolLauncher.csprojResolveAssemblyReference.cache
+C:\Users\USBhp8g22H2\Downloads\Programming folders\HKPracticeTool\src\Launcher\obj\x64\Release\HKPracticeToolLauncher.exe
