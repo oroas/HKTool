@@ -1,25 +1,22 @@
-[11/27/2026 12:05:50 PM] HK Practice Tool log started
-[12:05:50.980] [HKPracticeTool] Entrypoint.Main() called - bootstrapping...
-[12:05:51.005] [PTController] Awake
-[12:05:51.005] [HKPracticeTool] Bootstrap complete.
-[12:05:59.688] [PTController] Start
-[12:05:59.853] [PTController] Native HK UnityEngine.UI canvas built.
-[12:06:27.018] [PTController] Scene loaded: Menu_Title
-[12:06:53.312] [PTController] Scene loaded: Knight_Pickup
-[12:07:02.338] [PTController] Scene loaded: Ruins2_08
-[12:07:11.848] [PTController] Read 347 rooms from GameMap.
-[12:07:12.024] [PTController] Loaded 347 map rooms
-[12:07:12.025] [PTController] Menu opened
-[12:07:35.258] [PTController] Menu closed
-[12:07:42.506] [PTController] Menu opened
-[12:07:43.178] [PTController] Menu closed
-[12:08:03.354] [PTController] Menu opened
-[12:08:13.133] [PTController] Teleport requested: Mines_02 (current=Ruins2_08)
-[12:08:13.148] [PTController] Menu closed
-[12:08:13.161] [PTController] BeginSceneTransition invoked for Mines_02
-[12:08:16.180] [PTController] Scene loaded: Mines_02
-[12:08:16.740] [PTController] Hero positioned at (89.2, 15.5, 0.0)
-[12:08:36.708] [PTController] Menu opened
-[12:08:48.743] [PTController] Teleport requested: GG_Pure_Vessel (current=Mines_02)
-[12:08:48.748] [PTController] Menu closed
-[12:08:48.753] [PTController] BeginSceneTransition invoked for GG_Pure_Vessel
+[11/27/2026 2:38:06 PM] HK Practice Tool log started
+[14:38:06.461] [HKPracticeTool] Entrypoint.Main() called - bootstrapping...
+[14:38:07.125] [PTController] Awake
+[14:38:07.127] [HKPracticeTool] Bootstrap complete.
+[14:38:07.155] [PTController] Start
+[14:38:07.437] [PTController] Native HK UnityEngine.UI canvas built.
+[14:38:22.906] [PTController] Scene loaded: Knight_Pickup
+[14:38:42.044] [PTController] Scene loaded: Ruins2_08
+[14:39:05.437] [PTController] Read 347 rooms from GameMap.
+[14:39:05.592] [PTController] Loaded 347 map rooms
+[14:39:05.594] [PTController] Menu opened
+[14:39:17.478] [PTController] Teleport requested: Mines_29 (current=Ruins2_08)
+[14:39:17.489] [PTController] Menu closed
+[14:39:17.501] [PTController] BeginSceneTransition invoked for Mines_29
+[14:39:22.658] [PTController] Scene loaded: Mines_29
+[14:39:23.429] [PTController] Hero positioned at (13.2, 55.4, 0.0)
+[14:39:48.393] [PTController] Menu opened
+[14:39:56.927] [PTController] Teleport requested: GG_Hornet_2 (current=Mines_29)
+[14:39:56.932] [PTController] Menu closed
+[14:39:56.937] [PTController] BeginSceneTransition invoked for GG_Hornet_2
+[14:40:04.287] [PTController] Scene loaded: GG_Hornet_2
+[14:40:04.826] [PTController] Hero positioned at (34.0, 28.5, 0.0)

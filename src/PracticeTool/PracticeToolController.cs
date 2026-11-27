@@ -837,6 +837,26 @@ namespace HKPracticeTool
 
             if (_hasPendingWarp && string.Equals(scene.name, _pendingScene, StringComparison.OrdinalIgnoreCase))
             {
+                if (GameManager.instance != null && TransitionPoint.TransitionPoints != null && TransitionPoint.TransitionPoints.Count > 0)
+                {
+                    string currentGate = GameManager.instance.entryGateName;
+                    bool foundGate = false;
+                    for (int i = 0; i < TransitionPoint.TransitionPoints.Count; i++)
+                    {
+                        if (string.Equals(TransitionPoint.TransitionPoints[i].name, currentGate, StringComparison.Ordinal))
+                        {
+                            foundGate = true;
+                            break;
+                        }
+                    }
+                    if (!foundGate)
+                    {
+                        string fallbackGate = TransitionPoint.TransitionPoints[0].name;
+                        GameManager.instance.entryGateName = fallbackGate;
+                        Logger.Log("[PTController] Entry gate '" + currentGate + "' not found; using '" + fallbackGate + "'");
+                    }
+                }
+
                 _hasPendingWarp = false;
                 StartCoroutine(WarpAfterSceneReady(_pendingNormalizedPos));
             }
@@ -845,12 +865,30 @@ namespace HKPracticeTool
         private IEnumerator WarpAfterSceneReady(Vector2 normalizedPos)
         {
             float waited = 0f;
-            while (GameManager.instance != null && GameManager.instance.IsInSceneTransition && waited < 3f)
+            while (GameManager.instance != null && GameManager.instance.IsInSceneTransition && waited < 2.5f)
             {
                 waited += Time.unscaledDeltaTime;
                 yield return null;
             }
             yield return null;
+
+            if (GameManager.instance != null && GameManager.instance.IsInSceneTransition)
+            {
+                Logger.Log("[PTController] WARNING: Transition still active after 2.5s, forcing fade-in and control recovery.");
+                try
+                {
+                    GameManager.instance.FadeSceneIn();
+                    if (GameCameras.instance != null && GameCameras.instance.cameraFadeFSM != null)
+                        GameCameras.instance.cameraFadeFSM.SendEvent("FADE IN");
+                    GameManager.instance.SetState(GlobalEnums.GameState.PLAYING);
+                    if (HeroController.instance != null)
+                        HeroController.instance.RegainControl();
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogError("[PTController] Recovery failed", ex);
+                }
+            }
 
             if (HeroController.instance != null)
             {
