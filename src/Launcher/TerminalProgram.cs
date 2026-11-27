@@ -10,35 +10,43 @@ namespace HKPracticeToolLauncher
     {
         private const string TOOL_DLL = "HKPracticeTool.dll";
 
+        private static readonly string[] SpawnableEnemies = new string[]
+        {
+            "crawlid", "vengefly", "tikitik", "aspid", "primal aspid", "husk", "leaping husk",
+            "hornhead", "mosskin", "squit", "hopper", "great hopper", "mantis", "shrumal",
+            "fluke", "fool", "belfly", "crystal hunter", "sporg", "duranda"
+        };
+
+        // area alias -> "SceneName|GateName"
         private static readonly Dictionary<string, string> AreaScenes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
         {
-            { "dirtmouth", "Town" },
-            { "crossroads", "Crossroads_01" },
-            { "forgotten crossroads", "Crossroads_01" },
-            { "greenpath", "Fungus1_01" },
-            { "fog canyon", "Fungus3_01" },
-            { "fungal wastes", "Fungus2_01" },
-            { "city of tears", "Ruins1_01" },
-            { "city", "Ruins1_01" },
-            { "crystal peak", "Mines_01" },
-            { "peak", "Mines_01" },
-            { "resting grounds", "RestingGrounds_02" },
-            { "royal waterways", "Waterways_01" },
-            { "waterways", "Waterways_01" },
-            { "ancient basin", "Abyss_04" },
-            { "basin", "Abyss_04" },
-            { "kingdoms edge", "Deepnest_East_01" },
-            { "kingdom's edge", "Deepnest_East_01" },
-            { "deepnest", "Deepnest_01" },
-            { "queens gardens", "Fungus3_34" },
-            { "queen's gardens", "Fungus3_34" },
-            { "howling cliffs", "Cliffs_01" },
-            { "cliffs", "Cliffs_01" },
-            { "white palace", "White_Palace_01" },
-            { "palace", "White_Palace_01" },
-            { "godhome", "GG_Atrium" },
-            { "abyss", "Abyss_06_Core" },
-            { "hive", "Hive_01" }
+            { "dirtmouth",           "Town|door_sly" },
+            { "crossroads",         "Crossroads_01|left1" },
+            { "forgotten crossroads","Crossroads_01|left1" },
+            { "greenpath",          "Fungus1_01|left1" },
+            { "fog canyon",         "Fungus3_01|left1" },
+            { "fungal wastes",      "Fungus2_01|left1" },
+            { "city of tears",      "Ruins1_01|left1" },
+            { "city",               "Ruins1_01|left1" },
+            { "crystal peak",       "Mines_01|left1" },
+            { "peak",               "Mines_01|left1" },
+            { "resting grounds",    "RestingGrounds_02|left1" },
+            { "royal waterways",    "Waterways_01|top1" },
+            { "waterways",          "Waterways_01|top1" },
+            { "ancient basin",      "Abyss_04|left1" },
+            { "basin",              "Abyss_04|left1" },
+            { "kingdoms edge",      "Deepnest_East_01|left1" },
+            { "kingdom's edge",     "Deepnest_East_01|left1" },
+            { "deepnest",           "Deepnest_01|left1" },
+            { "queens gardens",     "Fungus3_34|left1" },
+            { "queen's gardens",    "Fungus3_34|left1" },
+            { "howling cliffs",     "Cliffs_01|left1" },
+            { "cliffs",             "Cliffs_01|left1" },
+            { "white palace",       "White_Palace_01|left1" },
+            { "palace",             "White_Palace_01|left1" },
+            { "godhome",            "GG_Atrium|door1" },
+            { "abyss",              "Abyss_06_Core|left1" },
+            { "hive",               "Hive_01|left1" }
         };
 
         static void Main(string[] args)
@@ -108,16 +116,99 @@ namespace HKPracticeToolLauncher
                 if (input.StartsWith("warp ", StringComparison.OrdinalIgnoreCase))
                 {
                     string area = input.Substring(5).Trim();
-                    string scene;
-                    if (AreaScenes.TryGetValue(area, out scene))
+                    string sceneGate;
+                    if (AreaScenes.TryGetValue(area, out sceneGate))
                     {
-                        File.WriteAllText(cmdPath, "warp " + scene);
+                        File.WriteAllText(cmdPath, "warp " + sceneGate);
+                        string scene = sceneGate.Split('|')[0];
                         Console.WriteLine("[*] Warping to " + area + " (" + scene + ")...");
                     }
                     else
                     {
-                        Console.WriteLine("[!] Unknown area: '" + area + "'. Type 'help' to see areas.");
+                        Console.WriteLine("[!] Unknown area: '" + area + "'. Type 'help warp' to see areas.");
                     }
+                    continue;
+                }
+
+                if (input.StartsWith("maxhealth ", StringComparison.OrdinalIgnoreCase))
+                {
+                    int amount;
+                    if (int.TryParse(input.Substring(10).Trim(), out amount) && amount >= 1)
+                    {
+                        File.WriteAllText(cmdPath, "maxhealth " + amount);
+                        Console.WriteLine("[*] Setting max health to " + amount + "...");
+                    }
+                    else
+                    {
+                        Console.WriteLine("[!] Usage: maxhealth <1 or higher>");
+                    }
+                    continue;
+                }
+
+                if (input.StartsWith("health ", StringComparison.OrdinalIgnoreCase))
+                {
+                    int value;
+                    if (int.TryParse(input.Substring(7).Trim(), out value) && value >= 0)
+                    {
+                        File.WriteAllText(cmdPath, "health " + value);
+                        Console.WriteLine("[*] Setting current health to " + value + "...");
+                    }
+                    else
+                    {
+                        Console.WriteLine("[!] Usage: health <number>");
+                    }
+                    continue;
+                }
+
+                if (input.StartsWith("speed ", StringComparison.OrdinalIgnoreCase))
+                {
+                    float mult;
+                    if (float.TryParse(input.Substring(6).Trim(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out mult) && mult > 0f)
+                    {
+                        File.WriteAllText(cmdPath, "speed " + mult.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                        Console.WriteLine("[*] Setting movement speed to " + mult + "x...");
+                    }
+                    else
+                    {
+                        Console.WriteLine("[!] Usage: speed <multiplier> (e.g. 1, 1.5, 2)");
+                    }
+                    continue;
+                }
+
+                if (input.StartsWith("geo ", StringComparison.OrdinalIgnoreCase))
+                {
+                    int delta;
+                    if (int.TryParse(input.Substring(4).Trim(), out delta) && delta != 0)
+                    {
+                        File.WriteAllText(cmdPath, "geo " + delta);
+                        Console.WriteLine(delta > 0 ? "[*] Adding " + delta + " geo..." : "[*] Removing " + (-delta) + " geo...");
+                    }
+                    else
+                    {
+                        Console.WriteLine("[!] Usage: geo <amount> (e.g. geo 500 or geo -100)");
+                    }
+                    continue;
+                }
+
+                if (input.StartsWith("spawn ", StringComparison.OrdinalIgnoreCase))
+                {
+                    string enemy = input.Substring(6).Trim();
+                    if (enemy.Length > 0)
+                    {
+                        File.WriteAllText(cmdPath, "spawn " + enemy);
+                        Console.WriteLine("[*] Spawning '" + enemy + "'...");
+                    }
+                    else
+                    {
+                        Console.WriteLine("[!] Usage: spawn <enemy>");
+                    }
+                    continue;
+                }
+
+                if (string.Equals(input, "godmode", StringComparison.OrdinalIgnoreCase))
+                {
+                    File.WriteAllText(cmdPath, "godmode");
+                    Console.WriteLine("[*] Toggling invincibility...");
                     continue;
                 }
 
@@ -160,10 +251,16 @@ namespace HKPracticeToolLauncher
         private static void PrintHelp()
         {
             Console.WriteLine("Commands:");
-            Console.WriteLine("  warp <area>      - Warp to the start of an area");
-            Console.WriteLine("  logs             - Show recent logs and errors");
-            Console.WriteLine("  help <command>   - Show details for a specific command");
-            Console.WriteLine("  exit             - Close terminal");
+            Console.WriteLine("  warp <area>         - Warp to an area's natural entrance");
+            Console.WriteLine("  maxhealth <value>   - Set max health (masks, minimum 1)");
+            Console.WriteLine("  health <value>      - Set current health (masks)");
+            Console.WriteLine("  speed <multiplier>  - Set movement speed multiplier");
+            Console.WriteLine("  geo <amount>        - Add or remove geo (e.g. 500 or -100)");
+            Console.WriteLine("  spawn <enemy>       - Spawn a non-boss enemy near you");
+            Console.WriteLine("  godmode             - Toggle invincibility on/off");
+            Console.WriteLine("  logs                - Show recent logs and errors");
+            Console.WriteLine("  help <command>      - Show details for a specific command");
+            Console.WriteLine("  exit                - Close terminal");
         }
 
         private static void PrintCommandHelp(string cmd)
@@ -171,12 +268,43 @@ namespace HKPracticeToolLauncher
             if (string.Equals(cmd, "warp", StringComparison.OrdinalIgnoreCase))
             {
                 Console.WriteLine("Usage: warp <area>");
+                Console.WriteLine("Warps to the area's natural entrance (door/gate).");
                 Console.WriteLine("Areas: " + string.Join(", ", new List<string>(AreaScenes.Keys).ToArray()));
+            }
+            else if (string.Equals(cmd, "maxhealth", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: maxhealth <value>");
+                Console.WriteLine("Sets max health to <value> masks (minimum 1). HUD rebuilds to show all masks.");
+            }
+            else if (string.Equals(cmd, "health", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: health <value>");
+                Console.WriteLine("Sets current health to <value> masks and updates the HUD.");
+            }
+            else if (string.Equals(cmd, "speed", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: speed <multiplier>");
+                Console.WriteLine("Multiplies run/walk speed (e.g. speed 1.5 or speed 1 to reset).");
+            }
+            else if (string.Equals(cmd, "geo", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: geo <amount>");
+                Console.WriteLine("Positive adds geo, negative removes (e.g. geo 500, geo -200).");
+            }
+            else if (string.Equals(cmd, "spawn", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: spawn <enemy>");
+                Console.WriteLine("Enemies: " + string.Join(", ", SpawnableEnemies));
+            }
+            else if (string.Equals(cmd, "godmode", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: godmode");
+                Console.WriteLine("Toggles invincibility. The knight takes no damage while active.");
             }
             else if (string.Equals(cmd, "logs", StringComparison.OrdinalIgnoreCase))
             {
                 Console.WriteLine("Usage: logs");
-                Console.WriteLine("Displays recent entries and any errors/warnings from HKPracticeTool.log.");
+                Console.WriteLine("Shows recent log entries and any errors/warnings.");
             }
             else
             {

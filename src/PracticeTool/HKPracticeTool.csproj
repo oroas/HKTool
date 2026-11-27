@@ -48,6 +48,12 @@
     <Compile Include="Entrypoint.cs" />
     <Compile Include="PracticeToolController.cs" />
     <Compile Include="Logger.cs" />
+    <Compile Include="WarpCommand.cs" />
+    <Compile Include="HealthCommand.cs" />
+    <Compile Include="SpeedCommand.cs" />
+    <Compile Include="GeoCommand.cs" />
+    <Compile Include="SpawnCommand.cs" />
+    <Compile Include="InvincibilityCommand.cs" />
   </ItemGroup>
 
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

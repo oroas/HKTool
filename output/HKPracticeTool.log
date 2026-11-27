@@ -1,26 +1,20 @@
-[11/27/2026 3:29:55 PM] HK Practice Tool log started
-[15:29:55.659] [HKPracticeTool] Entrypoint.Main() called - bootstrapping...
-[15:29:55.665] [PTController] Awake (headless terminal mode)
-[15:29:55.666] [HKPracticeTool] Bootstrap complete.
-[15:29:55.672] [PTController] Start
-[15:30:37.739] [PTController] Teleport requested: Town (current=Ruins2_08)
-[15:30:37.742] [PTController] Calling BeginSceneTransition for Town (gameState=PLAYING)
-[15:30:40.354] [PTController] Scene loaded: Town
-[15:30:40.547] [PTController] Hero positioned at (131.5, 11.5, 0.0)
-[15:30:59.717] [PTController] Teleport requested: Mines_01 (current=Town)
-[15:30:59.718] [PTController] Calling BeginSceneTransition for Mines_01 (gameState=PLAYING)
-[15:31:02.018] [PTController] Scene loaded: Mines_01
-[15:31:02.235] [PTController] Hero positioned at (16.0, 11.5, 0.0)
-[15:32:36.162] [PTController] Teleport requested: GG_Atrium (current=Mines_01)
-[15:32:36.165] [PTController] Calling BeginSceneTransition for GG_Atrium (gameState=PLAYING)
-[15:32:40.371] [PTController] Scene loaded: GG_Atrium
-[15:32:40.618] [PTController] Hero positioned at (95.0, 46.5, 0.0)
-[15:32:57.609] [PTController] Teleport requested: Fungus3_01 (current=GG_Atrium)
-[15:32:57.612] [PTController] Calling BeginSceneTransition for Fungus3_01 (gameState=ENTERING_LEVEL)
-[15:33:00.274] [PTController] Scene loaded: Fungus3_01
-[15:33:00.564] [PTController] Hero positioned at (16.5, 41.4, 0.0)
-[15:35:45.371] [PTController] Teleport requested: Ruins1_01 (current=Fungus3_01)
-[15:35:45.373] [PTController] Calling BeginSceneTransition for Ruins1_01 (gameState=PLAYING)
-[15:35:47.827] [PTController] Scene loaded: Ruins1_01
-[15:35:48.035] [PTController] Hero positioned at (64.5, 17.5, 0.0)
-[15:36:02.794] [PTController] Scene loaded: Ruins1_02
+[11/27/2026 4:20:27 PM] HK Practice Tool log started
+[16:20:27.986] [HKPracticeTool] Entrypoint.Main() called - bootstrapping...
+[16:20:27.996] [PTController] Awake (headless terminal mode)
+[16:20:27.998] [HKPracticeTool] Bootstrap complete.
+[16:20:28.010] [PTController] Start
+[16:20:54.738] [Spawn] No enemy found matching 'crawlid' (searched for 'Crawler')
+[16:21:13.392] [Godmode] Invincibility ON
+[16:21:26.776] [Godmode] Invincibility OFF
+[16:21:40.937] [Health] Max health set to 33 (health=33)
+[16:21:52.766] [Health] Max health set to 1 (health=1)
+[16:22:11.325] [Godmode] Invincibility ON
+[16:22:21.313] [Warp] Ruins2_05 -> GG_Atrium (gate=door1)
+[16:22:24.226] [Warp] Scene loaded: GG_Atrium
+[16:22:24.228] [Warp] Gate 'door1' missing; using 'top1'
+[16:23:01.368] [Godmode] Invincibility OFF
+[16:23:10.556] [Health] Max health set to 1 (health=1)
+[16:23:16.680] [Health] Health set to 0 / 1
+[16:24:08.390] [Geo] Changed by 1 (total=123124)
+[16:24:12.511] [Geo] Changed by -123124 (total=0)
+[16:24:22.682] [Godmode] Invincibility ON
