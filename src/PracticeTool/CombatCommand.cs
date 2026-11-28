@@ -44,7 +44,8 @@ namespace HKPracticeTool
         // ── Reach ────────────────────────────────────────────────────────────
         private static bool _reachBaseCached = false;
         private static int _baseNailRange;
-        private static Vector3 _baseNailScale;
+        private static readonly string[] SlashFields = { "normalSlash", "alternateSlash", "upSlash", "downSlash", "wallSlash" };
+        private static readonly Vector3[] _baseSlashScales = new Vector3[5];
 
         public static void SetReach(float mult)
         {
@@ -54,23 +55,25 @@ namespace HKPracticeTool
             if (!_reachBaseCached)
             {
                 _baseNailRange = PlayerData.instance.nailRange;
-                NailSlash ns = GetField<NailSlash>(hc, "normalSlash");
-                _baseNailScale = ns != null ? ns.transform.localScale : Vector3.one;
+                for (int i = 0; i < SlashFields.Length; i++)
+                {
+                    NailSlash ns = GetField<NailSlash>(hc, SlashFields[i]);
+                    _baseSlashScales[i] = ns != null ? ns.scale : Vector3.one;
+                }
                 _reachBaseCached = true;
             }
 
             PlayerData.instance.SetInt("nailRange", (int)(_baseNailRange * mult));
 
-            string[] slashes = { "normalSlash", "alternateSlash", "upSlash", "downSlash", "wallSlash" };
-            foreach (string s in slashes)
+            for (int i = 0; i < SlashFields.Length; i++)
             {
-                NailSlash ns = GetField<NailSlash>(hc, s);
+                NailSlash ns = GetField<NailSlash>(hc, SlashFields[i]);
                 if (ns != null)
                 {
-                    ns.transform.localScale = new Vector3(
-                        _baseNailScale.x * mult,
-                        _baseNailScale.y * mult,
-                        _baseNailScale.z);
+                    Vector3 b = _baseSlashScales[i];
+                    Vector3 scaled = new Vector3(b.x * mult, b.y * mult, b.z);
+                    ns.scale = scaled;
+                    ns.transform.localScale = scaled;
                 }
             }
 

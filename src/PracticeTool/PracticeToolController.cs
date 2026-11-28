@@ -24,6 +24,8 @@ namespace HKPracticeTool
 
         private void Update()
         {
+            FlyCommand.Update();
+
             _cmdCheckTimer += Time.unscaledDeltaTime;
             if (_cmdCheckTimer >= 0.1f)
             {
@@ -113,6 +115,26 @@ namespace HKPracticeTool
                 else if (string.Equals(cmd, "godmode", StringComparison.OrdinalIgnoreCase))
                 {
                     InvincibilityCommand.Toggle();
+                }
+                else if (string.Equals(cmd, "bench", StringComparison.OrdinalIgnoreCase))
+                {
+                    BenchCommand.Execute(this);
+                }
+                else if (string.Equals(cmd, "die", StringComparison.OrdinalIgnoreCase))
+                {
+                    DieCommand.Execute();
+                }
+                else if (string.Equals(cmd, "explosion", StringComparison.OrdinalIgnoreCase))
+                {
+                    ExplosionCommand.Execute();
+                }
+                else if (string.Equals(cmd, "meow", StringComparison.OrdinalIgnoreCase))
+                {
+                    MeowCommand.Execute(this);
+                }
+                else if (string.Equals(cmd, "fly", StringComparison.OrdinalIgnoreCase))
+                {
+                    FlyCommand.Toggle();
                 }
             }
             catch (Exception ex)

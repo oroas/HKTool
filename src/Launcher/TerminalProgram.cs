@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Text;
 using System.Threading;
 
 namespace HKPracticeToolLauncher
@@ -9,6 +10,15 @@ namespace HKPracticeToolLauncher
     static class TerminalProgram
     {
         private const string TOOL_DLL = "HKPracticeTool.dll";
+
+        private static readonly List<string> _history = new List<string>();
+
+        private static readonly string[] CommandNames = new string[]
+        {
+            "warp", "maxhealth", "health", "speed", "geo", "spawn",
+            "give", "charm", "slash", "reach", "bench", "die",
+            "explosion", "meow", "fly", "godmode", "clear", "logs", "help", "exit"
+        };
 
         private static readonly string[] SpawnableEnemies = new string[]
         {
@@ -92,11 +102,12 @@ namespace HKPracticeToolLauncher
 
             while (true)
             {
-                Console.Write("hollownest> ");
-                string input = Console.ReadLine();
+                string input = ReadLineWithHistoryAndTab("hollownest> ");
                 if (input == null) break;
                 input = input.Trim();
                 if (input.Length == 0) continue;
+                if (_history.Count == 0 || !string.Equals(_history[_history.Count - 1], input, StringComparison.Ordinal))
+                    _history.Add(input);
 
                 if (string.Equals(input, "exit", StringComparison.OrdinalIgnoreCase) ||
                     string.Equals(input, "quit", StringComparison.OrdinalIgnoreCase))
@@ -119,6 +130,13 @@ namespace HKPracticeToolLauncher
                 if (string.Equals(input, "logs", StringComparison.OrdinalIgnoreCase))
                 {
                     PrintLogs(baseDir);
+                    continue;
+                }
+
+                if (string.Equals(input, "clear", StringComparison.OrdinalIgnoreCase))
+                {
+                    Console.Clear();
+                    PrintBanner();
                     continue;
                 }
 
@@ -221,6 +239,41 @@ namespace HKPracticeToolLauncher
                     continue;
                 }
 
+                if (string.Equals(input, "bench", StringComparison.OrdinalIgnoreCase))
+                {
+                    File.WriteAllText(cmdPath, "bench");
+                    Console.WriteLine("[*] Warping to nearest bench...");
+                    continue;
+                }
+
+                if (string.Equals(input, "die", StringComparison.OrdinalIgnoreCase))
+                {
+                    File.WriteAllText(cmdPath, "die");
+                    Console.WriteLine("[*] Killing player...");
+                    continue;
+                }
+
+                if (string.Equals(input, "explosion", StringComparison.OrdinalIgnoreCase))
+                {
+                    File.WriteAllText(cmdPath, "explosion");
+                    Console.WriteLine("[*] Triggering explosion...");
+                    continue;
+                }
+
+                if (string.Equals(input, "meow", StringComparison.OrdinalIgnoreCase))
+                {
+                    File.WriteAllText(cmdPath, "meow");
+                    Console.WriteLine("[*] Meow! Spawning 100 crawlers...");
+                    continue;
+                }
+
+                if (string.Equals(input, "fly", StringComparison.OrdinalIgnoreCase))
+                {
+                    File.WriteAllText(cmdPath, "fly");
+                    Console.WriteLine("[*] Toggling flight...");
+                    continue;
+                }
+
                 if (input.StartsWith("give ", StringComparison.OrdinalIgnoreCase))
                 {
                     string item = input.Substring(5).Trim();
@@ -285,6 +338,198 @@ namespace HKPracticeToolLauncher
             }
         }
 
+        private static string ReadLineWithHistoryAndTab(string prompt)
+        {
+            Console.Write(prompt);
+            var buf = new StringBuilder();
+            int cursor = 0;
+            int histIdx = _history.Count;
+            string savedCurrent = "";
+
+            while (true)
+            {
+                ConsoleKeyInfo key = Console.ReadKey(true);
+                if (key.Key == ConsoleKey.Enter)
+                {
+                    Console.WriteLine();
+                    return buf.ToString();
+                }
+                else if (key.Key == ConsoleKey.Backspace)
+                {
+                    if (cursor > 0)
+                    {
+                        buf.Remove(cursor - 1, 1);
+                        cursor--;
+                        RedrawLine(prompt, buf.ToString(), cursor);
+                    }
+                }
+                else if (key.Key == ConsoleKey.Delete)
+                {
+                    if (cursor < buf.Length)
+                    {
+                        buf.Remove(cursor, 1);
+                        RedrawLine(prompt, buf.ToString(), cursor);
+                    }
+                }
+                else if (key.Key == ConsoleKey.LeftArrow)
+                {
+                    if (cursor > 0) { cursor--; Console.CursorLeft--; }
+                }
+                else if (key.Key == ConsoleKey.RightArrow)
+                {
+                    if (cursor < buf.Length) { cursor++; Console.CursorLeft++; }
+                }
+                else if (key.Key == ConsoleKey.Home)
+                {
+                    cursor = 0;
+                    Console.CursorLeft = prompt.Length;
+                }
+                else if (key.Key == ConsoleKey.End)
+                {
+                    cursor = buf.Length;
+                    Console.CursorLeft = prompt.Length + buf.Length;
+                }
+                else if (key.Key == ConsoleKey.UpArrow)
+                {
+                    if (_history.Count == 0) continue;
+                    if (histIdx == _history.Count) savedCurrent = buf.ToString();
+                    if (histIdx > 0)
+                    {
+                        histIdx--;
+                        buf.Clear();
+                        buf.Append(_history[histIdx]);
+                        cursor = buf.Length;
+                        RedrawLine(prompt, buf.ToString(), cursor);
+                    }
+                }
+                else if (key.Key == ConsoleKey.DownArrow)
+                {
+                    if (_history.Count == 0) continue;
+                    if (histIdx < _history.Count - 1)
+                    {
+                        histIdx++;
+                        buf.Clear();
+                        buf.Append(_history[histIdx]);
+                        cursor = buf.Length;
+                        RedrawLine(prompt, buf.ToString(), cursor);
+                    }
+                    else if (histIdx == _history.Count - 1)
+                    {
+                        histIdx = _history.Count;
+                        buf.Clear();
+                        buf.Append(savedCurrent);
+                        cursor = buf.Length;
+                        RedrawLine(prompt, buf.ToString(), cursor);
+                    }
+                }
+                else if (key.Key == ConsoleKey.Tab)
+                {
+                    HandleTabComplete(prompt, buf, ref cursor);
+                }
+                else if (!char.IsControl(key.KeyChar))
+                {
+                    buf.Insert(cursor, key.KeyChar);
+                    cursor++;
+                    RedrawLine(prompt, buf.ToString(), cursor);
+                }
+            }
+        }
+
+        private static void RedrawLine(string prompt, string text, int cursor)
+        {
+            int top = Console.CursorTop;
+            Console.SetCursorPosition(0, top);
+            int width = Console.WindowWidth - 1;
+            string line = prompt + text;
+            if (line.Length < width) line = line.PadRight(width);
+            Console.Write(line);
+            Console.SetCursorPosition(Math.Min(prompt.Length + cursor, width), top);
+        }
+
+        private static void HandleTabComplete(string prompt, StringBuilder buf, ref int cursor)
+        {
+            string current = buf.ToString();
+            int spaceIdx = current.IndexOf(' ');
+
+            string prefix;
+            string basePart;
+            IEnumerable<string> candidates;
+
+            if (spaceIdx < 0)
+            {
+                basePart = "";
+                prefix = current;
+                candidates = CommandNames;
+            }
+            else
+            {
+                string cmd = current.Substring(0, spaceIdx);
+                basePart = current.Substring(0, spaceIdx + 1);
+                prefix = current.Substring(spaceIdx + 1);
+
+                if (string.Equals(cmd, "help", StringComparison.OrdinalIgnoreCase))
+                    candidates = CommandNames;
+                else if (string.Equals(cmd, "warp", StringComparison.OrdinalIgnoreCase))
+                    candidates = AreaScenes.Keys;
+                else if (string.Equals(cmd, "spawn", StringComparison.OrdinalIgnoreCase))
+                    candidates = SpawnableEnemies;
+                else if (string.Equals(cmd, "charm", StringComparison.OrdinalIgnoreCase))
+                    candidates = new string[] { "give ", "equip ", "unequip ", "equip all", "give all", "unequip all" };
+                else
+                    return;
+            }
+
+            var matches = new List<string>();
+            foreach (string c in candidates)
+            {
+                if (c.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                    matches.Add(c);
+            }
+
+            if (matches.Count == 0) return;
+
+            if (matches.Count == 1)
+            {
+                buf.Clear();
+                buf.Append(basePart + matches[0]);
+                if (spaceIdx < 0)
+                {
+                    string m = matches[0];
+                    if (m != "godmode" && m != "bench" && m != "die" && m != "explosion" &&
+                        m != "meow" && m != "fly" && m != "clear" && m != "logs" && m != "exit")
+                        buf.Append(' ');
+                }
+                cursor = buf.Length;
+                RedrawLine(prompt, buf.ToString(), cursor);
+                return;
+            }
+
+            // Find longest common prefix
+            string common = matches[0];
+            for (int i = 1; i < matches.Count; i++)
+            {
+                int len = 0;
+                int max = Math.Min(common.Length, matches[i].Length);
+                while (len < max && char.ToLowerInvariant(common[len]) == char.ToLowerInvariant(matches[i][len]))
+                    len++;
+                common = common.Substring(0, len);
+            }
+
+            if (common.Length > prefix.Length)
+            {
+                buf.Clear();
+                buf.Append(basePart + common);
+                cursor = buf.Length;
+                RedrawLine(prompt, buf.ToString(), cursor);
+            }
+            else
+            {
+                Console.WriteLine();
+                Console.WriteLine("  " + string.Join("  ", matches.ToArray()));
+                RedrawLine(prompt, buf.ToString(), cursor);
+            }
+        }
+
         private static Process AttachOrWaitForGame()
         {
             Process[] procs = Process.GetProcessesByName("hollow_knight");
@@ -330,7 +575,13 @@ namespace HKPracticeToolLauncher
             Console.WriteLine("  charm <subcmd>      - Give, equip, or unequip charms");
             Console.WriteLine("  slash <multiplier>  - Set nail slash speed multiplier");
             Console.WriteLine("  reach <multiplier>  - Set nail reach multiplier");
+            Console.WriteLine("  bench               - Teleport and sit at the nearest bench");
+            Console.WriteLine("  die                 - Kill the player");
+            Console.WriteLine("  explosion           - Trigger an explosion at your position");
+            Console.WriteLine("  meow                - Play a meow and spawn 100 crawlers on you");
+            Console.WriteLine("  fly                 - Toggle free flight mode");
             Console.WriteLine("  godmode             - Toggle invincibility on/off");
+            Console.WriteLine("  clear               - Clear the terminal screen");
             Console.WriteLine("  logs                - Show recent logs and errors");
             Console.WriteLine("  help <command>      - Show details for a specific command");
             Console.WriteLine("  exit                - Close terminal");
@@ -398,6 +649,36 @@ namespace HKPracticeToolLauncher
             {
                 Console.WriteLine("Usage: reach <multiplier>");
                 Console.WriteLine("Multiplies nail reach and slash size (e.g. reach 2 or reach 1 to reset).");
+            }
+            else if (string.Equals(cmd, "bench", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: bench");
+                Console.WriteLine("Teleports you to the nearest bench and sits you down.");
+            }
+            else if (string.Equals(cmd, "die", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: die");
+                Console.WriteLine("Kills the player immediately.");
+            }
+            else if (string.Equals(cmd, "explosion", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: explosion");
+                Console.WriteLine("Executes a Belfly-style explosion at the player's position.");
+            }
+            else if (string.Equals(cmd, "meow", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: meow");
+                Console.WriteLine("Plays a meow sound and spawns 100 crawlers right onto the player.");
+            }
+            else if (string.Equals(cmd, "fly", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: fly");
+                Console.WriteLine("Toggles free 8-directional flight with a falling animation.");
+            }
+            else if (string.Equals(cmd, "clear", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: clear");
+                Console.WriteLine("Clears the terminal screen.");
             }
             else if (string.Equals(cmd, "logs", StringComparison.OrdinalIgnoreCase))
             {
