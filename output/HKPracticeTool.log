@@ -1,25 +1,18 @@
-[11/27/2026 8:32:53 PM] HK Practice Tool log started
-[20:32:53.601] [HKPracticeTool] Entrypoint.Main() called - bootstrapping...
-[20:32:53.610] [PTController] Awake (headless terminal mode)
-[20:32:53.612] [HKPracticeTool] Bootstrap complete.
-[20:32:53.630] [PTController] Start
-[20:33:13.826] [Give] Gave: egg 343
-[20:33:36.015] [Slash] Set slash speed to 34x
-[20:33:51.519] [Reach] Set reach to 34x
-[20:34:00.045] [Reach] Set reach to 3x
-[20:36:06.856] [Give] Gave: dash
-[20:36:17.760] [Give] Gave: map
-[20:36:46.902] [Spawn] Preloading scene 'Crossroads_01' to find 'Spitter'...
-[20:36:48.823] [Spawn] Could not find 'Spitter' in scene 'Crossroads_01'
-[20:36:58.444] [Health] Max health set to 23 (health=23)
-[20:37:19.913] [Give] Unknown item: 'all'
-[20:37:47.283] [Warp] Tutorial_01 -> RestingGrounds_02 (gate=left1)
-[20:37:49.461] [Warp] Scene loaded: RestingGrounds_02
-[20:39:36.108] [Give] Gave: doublejump
-[20:39:46.116] [Give] Gave: greatslash
-[20:41:05.005] [Give] Gave: dashslash
-[20:42:35.577] [Godmode] Invincibility OFF
-[20:42:54.569] [Health] Health set to 23 / 23
-[20:43:14.039] [Reach] Set reach to 5x
-[20:44:24.202] [Warp] RestingGrounds_02 -> Town (gate=door_sly)
-[20:44:26.645] [Warp] Scene loaded: Town
+[11/27/2026 8:54:06 PM] HK Practice Tool log started
+[20:54:06.758] [HKPracticeTool] Entrypoint.Main() called - bootstrapping...
+[20:54:06.767] [PTController] Awake (headless terminal mode)
+[20:54:06.769] [HKPracticeTool] Bootstrap complete.
+[20:54:06.785] [PTController] Start
+[20:54:17.175] [Bench] Bluetooth bench active (healed + charm editing unlocked, respawn unchanged)
+[20:54:17.372] [Bench] Inventory closed, bluetooth bench deactivated
+[20:54:40.598] [Reach] Set reach to 3x
+[20:55:09.393] [Spawn] Preloading scene 'Fungus3_23' to find 'Hornet Boss 2'...
+[20:55:12.493] [Spawn] Could not find 'Hornet Boss 2' in scene 'Fungus3_23'
+[20:55:43.948] [Slash] Set slash speed to 0.01x
+[20:56:15.740] [Slash] Set slash speed to 22x
+[20:56:25.827] [Slash] Set slash speed to 2x
+[20:56:40.367] [Speed] Set to 5x (RUN=41.5, WALK=30)
+[20:56:42.344] [Slash] Set slash speed to 5x
+[20:56:44.305] [Reach] Set reach to 5x
+[20:57:49.635] [Give] Unknown item: 'all'
+[20:58:02.188] [Give] Gave: egg 3248324
