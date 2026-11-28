@@ -94,6 +94,8 @@ namespace HKPracticeTool
         private static void Equip(int id)
         {
             Give(id);
+            if (id == 36 && PD.GetInt("royalCharmState") < 3)
+                PD.SetInt("royalCharmState", 4);
             PD.SetBool("equippedCharm_" + id, true);
             var list = PD.equippedCharms;
             if (list != null && !list.Contains(id)) list.Add(id);
@@ -127,6 +129,9 @@ namespace HKPracticeTool
                 if (hc == null) return;
 
                 PD.SetBool("canOvercharm", true);
+                if (PD.GetInt("charmSlotsFilled") > PD.GetInt("charmSlots"))
+                    PD.SetInt("charmSlots", PD.GetInt("charmSlotsFilled"));
+                PD.SetBool("overcharmed", false);
                 hc.CharmUpdate();
                 EventRegister.SendEvent("CHARM INDICATOR CHECK");
             }
