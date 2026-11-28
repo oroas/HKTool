@@ -84,7 +84,31 @@ namespace HKPracticeTool
                 }
                 else if (cmd.StartsWith("spawn ", StringComparison.OrdinalIgnoreCase))
                 {
-                    SpawnCommand.Execute(cmd.Substring(6).Trim());
+                    SpawnCommand.Execute(this, cmd.Substring(6).Trim());
+                }
+                else if (cmd.StartsWith("give ", StringComparison.OrdinalIgnoreCase))
+                {
+                    GiveCommand.Execute(cmd.Substring(5).Trim());
+                }
+                else if (cmd.StartsWith("charm ", StringComparison.OrdinalIgnoreCase))
+                {
+                    CharmCommand.Execute(cmd.Substring(6).Trim());
+                }
+                else if (cmd.StartsWith("slash ", StringComparison.OrdinalIgnoreCase))
+                {
+                    float mult;
+                    if (float.TryParse(cmd.Substring(6).Trim(),
+                        System.Globalization.NumberStyles.Float,
+                        System.Globalization.CultureInfo.InvariantCulture, out mult) && mult > 0f)
+                        CombatCommand.SetSlashSpeed(mult);
+                }
+                else if (cmd.StartsWith("reach ", StringComparison.OrdinalIgnoreCase))
+                {
+                    float mult;
+                    if (float.TryParse(cmd.Substring(6).Trim(),
+                        System.Globalization.NumberStyles.Float,
+                        System.Globalization.CultureInfo.InvariantCulture, out mult) && mult > 0f)
+                        CombatCommand.SetReach(mult);
                 }
                 else if (string.Equals(cmd, "godmode", StringComparison.OrdinalIgnoreCase))
                 {

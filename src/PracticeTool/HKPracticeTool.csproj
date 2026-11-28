@@ -54,6 +54,9 @@
     <Compile Include="GeoCommand.cs" />
     <Compile Include="SpawnCommand.cs" />
     <Compile Include="InvincibilityCommand.cs" />
+    <Compile Include="GiveCommand.cs" />
+    <Compile Include="CharmCommand.cs" />
+    <Compile Include="CombatCommand.cs" />
   </ItemGroup>
 
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

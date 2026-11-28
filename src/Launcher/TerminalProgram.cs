@@ -12,9 +12,18 @@ namespace HKPracticeToolLauncher
 
         private static readonly string[] SpawnableEnemies = new string[]
         {
-            "crawlid", "vengefly", "tikitik", "aspid", "primal aspid", "husk", "leaping husk",
-            "hornhead", "mosskin", "squit", "hopper", "great hopper", "mantis", "shrumal",
-            "fluke", "fool", "belfly", "crystal hunter", "sporg", "duranda"
+            // non-boss
+            "crawlid", "vengefly", "aspid", "primal aspid", "leaping husk", "husk", "hornhead",
+            "squit", "obble", "mosskin", "moss walker", "hopper", "great hopper", "mantis",
+            "mantis warrior", "belfly", "crystal hunter", "crystal crawler", "flukefey", "flukemon",
+            "shrumal warrior", "shrumal ogre", "lightseed", "glimmerback", "shadow creeper",
+            "deephunter", "fool", "battle obble", "hive soldier", "hive guardian",
+            "moss charger", "gorgeous husk",
+            // bosses
+            "hornet", "hornet 2", "false knight", "broken vessel", "soul master",
+            "dung defender", "nosk", "collector", "traitor lord", "failed champion",
+            "grimm", "nightmare grimm", "flukemarm", "brooding mawlek", "uumuu",
+            "hive knight", "crystal guardian", "enraged guardian", "gruz mother", "oblobbles"
         };
 
         // area alias -> "SceneName|GateName"
@@ -212,6 +221,66 @@ namespace HKPracticeToolLauncher
                     continue;
                 }
 
+                if (input.StartsWith("give ", StringComparison.OrdinalIgnoreCase))
+                {
+                    string item = input.Substring(5).Trim();
+                    if (item.Length > 0)
+                    {
+                        File.WriteAllText(cmdPath, "give " + item);
+                        Console.WriteLine("[*] Giving '" + item + "'...");
+                    }
+                    else
+                    {
+                        Console.WriteLine("[!] Usage: give <item> [amount]");
+                    }
+                    continue;
+                }
+
+                if (input.StartsWith("charm ", StringComparison.OrdinalIgnoreCase))
+                {
+                    string arg = input.Substring(6).Trim();
+                    if (arg.Length > 0)
+                    {
+                        File.WriteAllText(cmdPath, "charm " + arg);
+                        Console.WriteLine("[*] Updating charms (" + arg + ")...");
+                    }
+                    else
+                    {
+                        Console.WriteLine("[!] Usage: charm <give|equip|unequip> <name|all>");
+                    }
+                    continue;
+                }
+
+                if (input.StartsWith("slash ", StringComparison.OrdinalIgnoreCase))
+                {
+                    float mult;
+                    if (float.TryParse(input.Substring(6).Trim(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out mult) && mult > 0f)
+                    {
+                        File.WriteAllText(cmdPath, "slash " + mult.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                        Console.WriteLine("[*] Setting slash speed to " + mult + "x...");
+                    }
+                    else
+                    {
+                        Console.WriteLine("[!] Usage: slash <multiplier> (e.g. 1, 1.5, 2)");
+                    }
+                    continue;
+                }
+
+                if (input.StartsWith("reach ", StringComparison.OrdinalIgnoreCase))
+                {
+                    float mult;
+                    if (float.TryParse(input.Substring(6).Trim(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out mult) && mult > 0f)
+                    {
+                        File.WriteAllText(cmdPath, "reach " + mult.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                        Console.WriteLine("[*] Setting nail reach to " + mult + "x...");
+                    }
+                    else
+                    {
+                        Console.WriteLine("[!] Usage: reach <multiplier> (e.g. 1, 1.5, 2)");
+                    }
+                    continue;
+                }
+
                 Console.WriteLine("[!] Unknown command. Type 'help' for commands.");
             }
         }
@@ -256,7 +325,11 @@ namespace HKPracticeToolLauncher
             Console.WriteLine("  health <value>      - Set current health (masks)");
             Console.WriteLine("  speed <multiplier>  - Set movement speed multiplier");
             Console.WriteLine("  geo <amount>        - Add or remove geo (e.g. 500 or -100)");
-            Console.WriteLine("  spawn <enemy>       - Spawn a non-boss enemy near you");
+            Console.WriteLine("  spawn <enemy>       - Spawn an enemy or boss near you");
+            Console.WriteLine("  give <item> [amt]   - Give an ability, key, or collectible");
+            Console.WriteLine("  charm <subcmd>      - Give, equip, or unequip charms");
+            Console.WriteLine("  slash <multiplier>  - Set nail slash speed multiplier");
+            Console.WriteLine("  reach <multiplier>  - Set nail reach multiplier");
             Console.WriteLine("  godmode             - Toggle invincibility on/off");
             Console.WriteLine("  logs                - Show recent logs and errors");
             Console.WriteLine("  help <command>      - Show details for a specific command");
@@ -300,6 +373,31 @@ namespace HKPracticeToolLauncher
             {
                 Console.WriteLine("Usage: godmode");
                 Console.WriteLine("Toggles invincibility. The knight takes no damage while active.");
+            }
+            else if (string.Equals(cmd, "give", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: give <item> [amount]");
+                Console.WriteLine("Items: dash, walljump, doublejump, superdash, shadowdash, acidarmour,");
+                Console.WriteLine("       dreamnail, dreamgate, cyclone, dashslash, greatslash, kingsbrand,");
+                Console.WriteLine("       lantern, trampass, ismastoken, xunflower, godfinder, simplekey,");
+                Console.WriteLine("       citykey, lovekey, slykey, spakey, waterwayskey, whitekey, menderkey,");
+                Console.WriteLine("       paleore, egg, journal, seal, idol, arcaneegg, nailupgrade, voidheart, map, soul");
+            }
+            else if (string.Equals(cmd, "charm", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: charm <give|equip|unequip> <name|id|all>");
+                Console.WriteLine("Updates charms immediately without needing a bench.");
+                Console.WriteLine("Examples: charm give all, charm equip quick slash, charm unequip all");
+            }
+            else if (string.Equals(cmd, "slash", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: slash <multiplier>");
+                Console.WriteLine("Multiplies nail attack speed (e.g. slash 2 or slash 1 to reset).");
+            }
+            else if (string.Equals(cmd, "reach", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: reach <multiplier>");
+                Console.WriteLine("Multiplies nail reach and slash size (e.g. reach 2 or reach 1 to reset).");
             }
             else if (string.Equals(cmd, "logs", StringComparison.OrdinalIgnoreCase))
             {
