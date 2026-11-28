@@ -221,6 +221,13 @@ namespace HKPracticeToolLauncher
                     continue;
                 }
 
+                if (string.Equals(input, "bench", StringComparison.OrdinalIgnoreCase))
+                {
+                    File.WriteAllText(cmdPath, "bench");
+                    Console.WriteLine("[*] Opening bluetooth bench (heals + unlocks charms, keeps respawn)...");
+                    continue;
+                }
+
                 if (input.StartsWith("give ", StringComparison.OrdinalIgnoreCase))
                 {
                     string item = input.Substring(5).Trim();
@@ -330,6 +337,7 @@ namespace HKPracticeToolLauncher
             Console.WriteLine("  charm <subcmd>      - Give, equip, or unequip charms");
             Console.WriteLine("  slash <multiplier>  - Set nail slash speed multiplier");
             Console.WriteLine("  reach <multiplier>  - Set nail reach multiplier");
+            Console.WriteLine("  bench               - Open bluetooth bench (heal + swap charms anywhere)");
             Console.WriteLine("  godmode             - Toggle invincibility on/off");
             Console.WriteLine("  logs                - Show recent logs and errors");
             Console.WriteLine("  help <command>      - Show details for a specific command");
@@ -398,6 +406,11 @@ namespace HKPracticeToolLauncher
             {
                 Console.WriteLine("Usage: reach <multiplier>");
                 Console.WriteLine("Multiplies nail reach and slash size (e.g. reach 2 or reach 1 to reset).");
+            }
+            else if (string.Equals(cmd, "bench", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: bench");
+                Console.WriteLine("Heals to full and opens the bench charm menu anywhere without changing your respawn point.");
             }
             else if (string.Equals(cmd, "logs", StringComparison.OrdinalIgnoreCase))
             {

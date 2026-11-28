@@ -1,41 +1,25 @@
-[11/27/2026 8:13:36 PM] HK Practice Tool log started
-[20:13:36.799] [HKPracticeTool] Entrypoint.Main() called - bootstrapping...
-[20:13:36.806] [PTController] Awake (headless terminal mode)
-[20:13:36.808] [HKPracticeTool] Bootstrap complete.
-[20:13:36.814] [PTController] Start
-[20:13:46.669] [Godmode] Invincibility ON
-[20:13:59.870] [Spawn] Unknown enemy: 'help'. Type 'help spawn' for the list.
-[20:14:08.109] [Spawn] Preloading scene 'Crossroads_01' to find 'Spitter'...
-[20:14:12.351] [Spawn] Could not find 'Spitter' in scene 'Crossroads_01'
-[20:14:28.433] [Spawn] Preloading scene 'Crossroads_10' to find 'Hornet Boss 1'...
-[20:14:30.909] [Spawn] Could not find 'Hornet Boss 1' in scene 'Crossroads_10'
-[20:15:19.848] [Warp] Tutorial_01 -> Fungus1_01 (gate=left1)
-[20:15:24.203] [Warp] Scene loaded: Fungus1_01
-[20:15:44.553] [Spawn] Preloading scene 'Crossroads_10' to find 'Hornet Boss 1'...
-[20:15:44.971] [Spawn] Could not find 'Hornet Boss 1' in scene 'Crossroads_10'
-[20:15:52.753] [Spawn] Preloading scene 'Crossroads_10' to find 'Hornet Boss 1'...
-[20:15:53.389] [Spawn] Could not find 'Hornet Boss 1' in scene 'Crossroads_10'
-[20:16:24.845] [Spawn] Unknown enemy: 'zote'. Type 'help spawn' for the list.
-[20:17:15.256] [Spawn] Preloading scene 'Crossroads_01' to find 'Crawler'...
-[20:17:16.917] [Spawn] Cached prefab 'Crawler 1' from scene 'Crossroads_01'
-[20:17:16.968] [Spawn] Spawned 'Crawler 1' at (39.0, 12.4, 0.0)
-[20:17:23.699] [Spawn] Preloading scene 'Crossroads_10' to find 'Hornet Boss 1'...
-[20:17:24.764] [Spawn] Could not find 'Hornet Boss 1' in scene 'Crossroads_10'
-[20:17:32.082] [Spawn] Preloading scene 'Ruins1_01' to find 'Ceiling Dropper'...
-[20:17:36.191] [Spawn] Cached prefab 'Ceiling Dropper (1)' from scene 'Ruins1_01'
-[20:17:36.221] [Spawn] Spawned 'Ceiling Dropper (1)' at (42.0, 12.4, 0.0)
-[20:17:48.314] [Spawn] Unknown enemy: 'false kniht'. Type 'help spawn' for the list.
-[20:17:52.017] [Spawn] Preloading scene 'Crossroads_10' to find 'False Knight Dream'...
-[20:17:52.574] [Spawn] Could not find 'False Knight Dream' in scene 'Crossroads_10'
-[20:18:13.399] [Spawn] Preloading scene 'Fungus2_01' to find 'Roller'...
-[20:18:17.286] [Spawn] Could not find 'Roller' in scene 'Fungus2_01'
-[20:18:48.411] [Spawn] Preloading scene 'Fungus2_17' to find 'Mantis'...
-[20:18:50.617] [Spawn] Could not find 'Mantis' in scene 'Fungus2_17'
-[20:19:05.575] [Spawn] Preloading scene 'Fungus3_23' to find 'Hornet Boss 2'...
-[20:19:08.948] [Spawn] Could not find 'Hornet Boss 2' in scene 'Fungus3_23'
-[20:19:22.446] [Spawn] Preloading scene 'Deepnest_32' to find 'Mimic Spider'...
-[20:19:25.808] [Spawn] Cached prefab 'Mimic Spider' from scene 'Deepnest_32'
-[20:19:25.883] [Spawn] Spawned 'Mimic Spider' at (42.7, 12.4, 0.0)
-[20:19:40.899] [Spawn] Preloading scene 'Mines_18' to find 'Super Spitter'...
-[20:19:44.080] [Spawn] Could not find 'Super Spitter' in scene 'Mines_18'
-[20:20:05.837] [Spawn] Unknown enemy: 'crawlid 23'. Type 'help spawn' for the list.
+[11/27/2026 8:32:53 PM] HK Practice Tool log started
+[20:32:53.601] [HKPracticeTool] Entrypoint.Main() called - bootstrapping...
+[20:32:53.610] [PTController] Awake (headless terminal mode)
+[20:32:53.612] [HKPracticeTool] Bootstrap complete.
+[20:32:53.630] [PTController] Start
+[20:33:13.826] [Give] Gave: egg 343
+[20:33:36.015] [Slash] Set slash speed to 34x
+[20:33:51.519] [Reach] Set reach to 34x
+[20:34:00.045] [Reach] Set reach to 3x
+[20:36:06.856] [Give] Gave: dash
+[20:36:17.760] [Give] Gave: map
+[20:36:46.902] [Spawn] Preloading scene 'Crossroads_01' to find 'Spitter'...
+[20:36:48.823] [Spawn] Could not find 'Spitter' in scene 'Crossroads_01'
+[20:36:58.444] [Health] Max health set to 23 (health=23)
+[20:37:19.913] [Give] Unknown item: 'all'
+[20:37:47.283] [Warp] Tutorial_01 -> RestingGrounds_02 (gate=left1)
+[20:37:49.461] [Warp] Scene loaded: RestingGrounds_02
+[20:39:36.108] [Give] Gave: doublejump
+[20:39:46.116] [Give] Gave: greatslash
+[20:41:05.005] [Give] Gave: dashslash
+[20:42:35.577] [Godmode] Invincibility OFF
+[20:42:54.569] [Health] Health set to 23 / 23
+[20:43:14.039] [Reach] Set reach to 5x
+[20:44:24.202] [Warp] RestingGrounds_02 -> Town (gate=door_sly)
+[20:44:26.645] [Warp] Scene loaded: Town

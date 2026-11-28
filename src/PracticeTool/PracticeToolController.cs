@@ -114,6 +114,10 @@ namespace HKPracticeTool
                 {
                     InvincibilityCommand.Toggle();
                 }
+                else if (string.Equals(cmd, "bench", StringComparison.OrdinalIgnoreCase))
+                {
+                    BenchCommand.Execute(this);
+                }
             }
             catch (Exception ex)
             {
