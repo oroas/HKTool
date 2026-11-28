@@ -58,6 +58,7 @@
     <Compile Include="CharmCommand.cs" />
     <Compile Include="CombatCommand.cs" />
     <Compile Include="BenchCommand.cs" />
+    <Compile Include="DieCommand.cs" />
   </ItemGroup>
 
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

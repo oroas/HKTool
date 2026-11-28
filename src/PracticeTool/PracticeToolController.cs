@@ -118,6 +118,10 @@ namespace HKPracticeTool
                 {
                     BenchCommand.Execute(this);
                 }
+                else if (string.Equals(cmd, "die", StringComparison.OrdinalIgnoreCase))
+                {
+                    DieCommand.Execute();
+                }
             }
             catch (Exception ex)
             {

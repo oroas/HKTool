@@ -122,6 +122,13 @@ namespace HKPracticeToolLauncher
                     continue;
                 }
 
+                if (string.Equals(input, "clear", StringComparison.OrdinalIgnoreCase))
+                {
+                    Console.Clear();
+                    PrintBanner();
+                    continue;
+                }
+
                 if (input.StartsWith("warp ", StringComparison.OrdinalIgnoreCase))
                 {
                     string area = input.Substring(5).Trim();
@@ -224,7 +231,14 @@ namespace HKPracticeToolLauncher
                 if (string.Equals(input, "bench", StringComparison.OrdinalIgnoreCase))
                 {
                     File.WriteAllText(cmdPath, "bench");
-                    Console.WriteLine("[*] Opening bluetooth bench (heals + unlocks charms, keeps respawn)...");
+                    Console.WriteLine("[*] Warping to nearest bench...");
+                    continue;
+                }
+
+                if (string.Equals(input, "die", StringComparison.OrdinalIgnoreCase))
+                {
+                    File.WriteAllText(cmdPath, "die");
+                    Console.WriteLine("[*] Killing player...");
                     continue;
                 }
 
@@ -337,8 +351,10 @@ namespace HKPracticeToolLauncher
             Console.WriteLine("  charm <subcmd>      - Give, equip, or unequip charms");
             Console.WriteLine("  slash <multiplier>  - Set nail slash speed multiplier");
             Console.WriteLine("  reach <multiplier>  - Set nail reach multiplier");
-            Console.WriteLine("  bench               - Open bluetooth bench (heal + swap charms anywhere)");
+            Console.WriteLine("  bench               - Teleport and sit at the nearest bench");
+            Console.WriteLine("  die                 - Kill the player");
             Console.WriteLine("  godmode             - Toggle invincibility on/off");
+            Console.WriteLine("  clear               - Clear the terminal screen");
             Console.WriteLine("  logs                - Show recent logs and errors");
             Console.WriteLine("  help <command>      - Show details for a specific command");
             Console.WriteLine("  exit                - Close terminal");
@@ -410,7 +426,17 @@ namespace HKPracticeToolLauncher
             else if (string.Equals(cmd, "bench", StringComparison.OrdinalIgnoreCase))
             {
                 Console.WriteLine("Usage: bench");
-                Console.WriteLine("Heals to full and opens the bench charm menu anywhere without changing your respawn point.");
+                Console.WriteLine("Teleports you to the nearest bench and sits you down.");
+            }
+            else if (string.Equals(cmd, "die", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: die");
+                Console.WriteLine("Kills the player immediately.");
+            }
+            else if (string.Equals(cmd, "clear", StringComparison.OrdinalIgnoreCase))
+            {
+                Console.WriteLine("Usage: clear");
+                Console.WriteLine("Clears the terminal screen.");
             }
             else if (string.Equals(cmd, "logs", StringComparison.OrdinalIgnoreCase))
             {

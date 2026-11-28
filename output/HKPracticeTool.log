@@ -1,18 +1,7 @@
-[11/27/2026 8:54:06 PM] HK Practice Tool log started
-[20:54:06.758] [HKPracticeTool] Entrypoint.Main() called - bootstrapping...
-[20:54:06.767] [PTController] Awake (headless terminal mode)
-[20:54:06.769] [HKPracticeTool] Bootstrap complete.
-[20:54:06.785] [PTController] Start
-[20:54:17.175] [Bench] Bluetooth bench active (healed + charm editing unlocked, respawn unchanged)
-[20:54:17.372] [Bench] Inventory closed, bluetooth bench deactivated
-[20:54:40.598] [Reach] Set reach to 3x
-[20:55:09.393] [Spawn] Preloading scene 'Fungus3_23' to find 'Hornet Boss 2'...
-[20:55:12.493] [Spawn] Could not find 'Hornet Boss 2' in scene 'Fungus3_23'
-[20:55:43.948] [Slash] Set slash speed to 0.01x
-[20:56:15.740] [Slash] Set slash speed to 22x
-[20:56:25.827] [Slash] Set slash speed to 2x
-[20:56:40.367] [Speed] Set to 5x (RUN=41.5, WALK=30)
-[20:56:42.344] [Slash] Set slash speed to 5x
-[20:56:44.305] [Reach] Set reach to 5x
-[20:57:49.635] [Give] Unknown item: 'all'
-[20:58:02.188] [Give] Gave: egg 3248324
+[11/27/2026 9:14:55 PM] HK Practice Tool log started
+[21:14:55.609] [HKPracticeTool] Entrypoint.Main() called - bootstrapping...
+[21:14:55.615] [PTController] Awake (headless terminal mode)
+[21:14:55.616] [HKPracticeTool] Bootstrap complete.
+[21:14:55.617] [PTController] Start
+[21:15:08.854] [Bench] Warping to bench in Town (RestBench)
+[21:16:13.085] [Die] Killed player
