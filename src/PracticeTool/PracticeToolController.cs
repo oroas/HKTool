@@ -48,6 +48,7 @@ namespace HKPracticeTool
             {
                 string cmd = File.ReadAllText(_cmdPath).Trim();
                 File.Delete(_cmdPath);
+                Logger.Log("[CMD] " + cmd);
 
                 if (cmd.StartsWith("warp ", StringComparison.OrdinalIgnoreCase))
                 {

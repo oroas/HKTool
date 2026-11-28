@@ -129,7 +129,13 @@ namespace HKPracticeToolLauncher
 
                 if (string.Equals(input, "logs", StringComparison.OrdinalIgnoreCase))
                 {
-                    PrintLogs(baseDir);
+                    PrintLogs(baseDir, false);
+                    continue;
+                }
+
+                if (string.Equals(input, "logs all", StringComparison.OrdinalIgnoreCase))
+                {
+                    PrintLogs(baseDir, true);
                     continue;
                 }
 
@@ -564,27 +570,32 @@ namespace HKPracticeToolLauncher
 
         private static void PrintHelp()
         {
-            Console.WriteLine("Commands:");
-            Console.WriteLine("  warp <area>         - Warp to an area's natural entrance");
-            Console.WriteLine("  maxhealth <value>   - Set max health (masks, minimum 1)");
-            Console.WriteLine("  health <value>      - Set current health (masks)");
-            Console.WriteLine("  speed <multiplier>  - Set movement speed multiplier");
-            Console.WriteLine("  geo <amount>        - Add or remove geo (e.g. 500 or -100)");
-            Console.WriteLine("  spawn <enemy>       - Spawn an enemy or boss near you");
-            Console.WriteLine("  give <item> [amt]   - Give an ability, key, or collectible");
-            Console.WriteLine("  charm <subcmd>      - Give, equip, or unequip charms");
-            Console.WriteLine("  slash <multiplier>  - Set nail slash speed multiplier");
-            Console.WriteLine("  reach <multiplier>  - Set nail reach multiplier");
-            Console.WriteLine("  bench               - Teleport and sit at the nearest bench");
-            Console.WriteLine("  die                 - Kill the player");
-            Console.WriteLine("  explosion           - Trigger an explosion at your position");
-            Console.WriteLine("  meow                - Play a meow and spawn 100 crawlers on you");
-            Console.WriteLine("  fly                 - Toggle free flight mode");
-            Console.WriteLine("  godmode             - Toggle invincibility on/off");
-            Console.WriteLine("  clear               - Clear the terminal screen");
-            Console.WriteLine("  logs                - Show recent logs and errors");
-            Console.WriteLine("  help <command>      - Show details for a specific command");
-            Console.WriteLine("  exit                - Close terminal");
+            Console.WriteLine("Commands (use Tab to auto-complete, Up/Down for history):");
+            Console.WriteLine("  World & Navigation:");
+            Console.WriteLine("    warp <area>          - Warp to an area's natural entrance");
+            Console.WriteLine("    bench                - Teleport and sit at the nearest bench");
+            Console.WriteLine("    fly                  - Toggle free 8-directional flight");
+            Console.WriteLine("  Player & Combat:");
+            Console.WriteLine("    maxhealth <value>    - Set max health (masks, minimum 1)");
+            Console.WriteLine("    health <value>       - Set current health (masks)");
+            Console.WriteLine("    speed <multiplier>   - Set movement speed multiplier");
+            Console.WriteLine("    slash <multiplier>   - Set nail slash speed multiplier");
+            Console.WriteLine("    reach <multiplier>   - Set nail reach multiplier");
+            Console.WriteLine("    godmode              - Toggle invincibility on/off");
+            Console.WriteLine("    die                  - Kill the player");
+            Console.WriteLine("  Items, Geo & Charms:");
+            Console.WriteLine("    geo <amount>         - Add or remove geo");
+            Console.WriteLine("    give <item> [amt]    - Give an ability, key, or collectible");
+            Console.WriteLine("    charm <subcmd>       - Give, equip, or unequip charms");
+            Console.WriteLine("  Spawning & Fun:");
+            Console.WriteLine("    spawn <enemy>        - Spawn an enemy or boss near you");
+            Console.WriteLine("    explosion            - Trigger a Belfly-style explosion");
+            Console.WriteLine("    meow                 - Play a meow and spawn 100 crawlers");
+            Console.WriteLine("  Terminal:");
+            Console.WriteLine("    logs [all]           - Show recent logs, errors, and warnings");
+            Console.WriteLine("    clear                - Clear the terminal screen");
+            Console.WriteLine("    help <command>       - Show detailed usage, variations & examples");
+            Console.WriteLine("    exit / quit          - Close terminal");
         }
 
         private static void PrintCommandHelp(string cmd)
@@ -691,7 +702,7 @@ namespace HKPracticeToolLauncher
             }
         }
 
-        private static void PrintLogs(string baseDir)
+        private static void PrintLogs(string baseDir, bool showAll)
         {
             string logPath = Path.Combine(baseDir, "HKPracticeTool.log");
             if (!File.Exists(logPath))
@@ -705,7 +716,7 @@ namespace HKPracticeToolLauncher
             foreach (string line in lines)
             {
                 if (line.IndexOf("ERROR", StringComparison.OrdinalIgnoreCase) >= 0 ||
-                    line.IndexOf("WARNING", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                    line.IndexOf("WARN", StringComparison.OrdinalIgnoreCase) >= 0 ||
                     line.IndexOf("FATAL", StringComparison.OrdinalIgnoreCase) >= 0)
                 {
                     errors.Add(line);
@@ -719,15 +730,31 @@ namespace HKPracticeToolLauncher
             }
             else
             {
-                int startErr = Math.Max(0, errors.Count - 15);
+                int startErr = showAll ? 0 : Math.Max(0, errors.Count - 20);
                 for (int i = startErr; i < errors.Count; i++)
-                    Console.WriteLine("  " + errors[i]);
+                    WriteColoredLogLine("  " + errors[i]);
             }
 
-            Console.WriteLine("\n--- Recent Logs ---");
-            int start = Math.Max(0, lines.Length - 15);
+            Console.WriteLine("\n--- " + (showAll ? "All" : "Recent") + " Logs (" + lines.Length + " total) ---");
+            int start = showAll ? 0 : Math.Max(0, lines.Length - 25);
             for (int i = start; i < lines.Length; i++)
-                Console.WriteLine("  " + lines[i]);
+                WriteColoredLogLine("  " + lines[i]);
+        }
+
+        private static void WriteColoredLogLine(string line)
+        {
+            ConsoleColor prev = Console.ForegroundColor;
+            if (line.IndexOf("[ERROR]", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                line.IndexOf("FATAL", StringComparison.OrdinalIgnoreCase) >= 0)
+                Console.ForegroundColor = ConsoleColor.Red;
+            else if (line.IndexOf("[WARN]", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                     line.IndexOf("WARNING", StringComparison.OrdinalIgnoreCase) >= 0)
+                Console.ForegroundColor = ConsoleColor.Yellow;
+            else if (line.IndexOf("[CMD]", StringComparison.OrdinalIgnoreCase) >= 0)
+                Console.ForegroundColor = ConsoleColor.Cyan;
+
+            Console.WriteLine(line);
+            Console.ForegroundColor = prev;
         }
     }
 }

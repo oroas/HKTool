@@ -1,7 +1,24 @@
-[11/27/2026 9:14:55 PM] HK Practice Tool log started
-[21:14:55.609] [HKPracticeTool] Entrypoint.Main() called - bootstrapping...
-[21:14:55.615] [PTController] Awake (headless terminal mode)
-[21:14:55.616] [HKPracticeTool] Bootstrap complete.
-[21:14:55.617] [PTController] Start
-[21:15:08.854] [Bench] Warping to bench in Town (RestBench)
-[21:16:13.085] [Die] Killed player
+[11/28/2026 1:45:33 PM] HK Practice Tool log started
+[13:45:33.538] [HKPracticeTool] Entrypoint.Main() called - bootstrapping...
+[13:45:33.548] [PTController] Awake (headless terminal mode)
+[13:45:33.549] [HKPracticeTool] Bootstrap complete.
+[13:45:33.562] [PTController] Start
+[13:45:39.926] [Spawn] Preloading scene 'Crossroads_01' to find 'Crawler'...
+[13:45:39.931] [Meow] Meow! Spawning 100 crawlers onto player
+[13:45:40.261] [Spawn] Already preloading, please wait a moment and try again.
+[13:45:40.262] [Meow] Meow! Spawning 100 crawlers onto player
+[13:45:41.341] [Spawn] Cached prefab 'Crawler 1' from scene 'Crossroads_01'
+[13:45:41.683] [Spawn] Spawned 100x 'crawlid' at (120.9, 5.4, 0.0)
+[13:46:10.767] [Spawn] Spawned 100x 'crawlid' at (125.8, 7.4, 0.0)
+[13:46:10.768] [Meow] Meow! Spawning 100 crawlers onto player
+[13:46:11.516] [Spawn] Spawned 100x 'crawlid' at (125.8, 7.4, 0.0)
+[13:46:11.517] [Meow] Meow! Spawning 100 crawlers onto player
+[13:46:12.032] [Spawn] Spawned 100x 'crawlid' at (125.5, 7.6, 0.0)
+[13:46:12.033] [Meow] Meow! Spawning 100 crawlers onto player
+[13:46:12.927] [Spawn] Spawned 100x 'crawlid' at (116.4, 12.1, 0.0)
+[13:46:12.929] [Meow] Meow! Spawning 100 crawlers onto player
+[13:46:14.292] [Spawn] Spawned 100x 'crawlid' at (116.2, 3.4, 0.0)
+[13:46:14.293] [Meow] Meow! Spawning 100 crawlers onto player
+[13:47:24.131] [Give] Gave: nailupgrade
+[13:47:25.288] [Give] Unknown item: 'sd'
+[13:47:33.133] [Give] Gave: voidheart
