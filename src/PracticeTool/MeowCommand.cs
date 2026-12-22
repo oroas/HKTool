@@ -50,7 +50,7 @@ namespace HKPracticeTool
                 using (UnityWebRequest uwr = UnityWebRequestMultimedia.GetAudioClip(uri, AudioType.MPEG))
                 {
                     yield return uwr.SendWebRequest();
-                    if (!uwr.isNetworkError && !uwr.isHttpError)
+                    if (uwr.result == UnityWebRequest.Result.Success)
                     {
                         _meowClip = DownloadHandlerAudioClip.GetContent(uwr);
                     }

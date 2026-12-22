@@ -570,31 +570,31 @@ namespace HKPracticeToolLauncher
 
         private static void PrintHelp()
         {
-            Console.WriteLine("Commands (use Tab to auto-complete, Up/Down for history):");
-            Console.WriteLine("  World & Navigation:");
-            Console.WriteLine("    warp <area>          - Warp to an area's natural entrance");
+            Console.WriteLine("Commands (Tab to autocomplete, Up/Down for history):");
+            Console.WriteLine("  World:");
+            Console.WriteLine("    warp <area>          - Teleport to an area");
             Console.WriteLine("    bench                - Teleport and sit at the nearest bench");
-            Console.WriteLine("    fly                  - Toggle free 8-directional flight");
+            Console.WriteLine("    fly                  - Toggle flight");
             Console.WriteLine("  Player & Combat:");
-            Console.WriteLine("    maxhealth <value>    - Set max health (masks, minimum 1)");
-            Console.WriteLine("    health <value>       - Set current health (masks)");
-            Console.WriteLine("    speed <multiplier>   - Set movement speed multiplier");
-            Console.WriteLine("    slash <multiplier>   - Set nail slash speed multiplier");
-            Console.WriteLine("    reach <multiplier>   - Set nail reach multiplier");
-            Console.WriteLine("    godmode              - Toggle invincibility on/off");
+            Console.WriteLine("    maxhealth <num>      - Set max masks (min 1)");
+            Console.WriteLine("    health <num>         - Set current masks");
+            Console.WriteLine("    speed <mult>         - Set movement speed");
+            Console.WriteLine("    slash <mult>         - Set nail swing speed");
+            Console.WriteLine("    reach <mult>         - Set nail reach");
+            Console.WriteLine("    godmode              - Toggle invincibility");
             Console.WriteLine("    die                  - Kill the player");
-            Console.WriteLine("  Items, Geo & Charms:");
+            Console.WriteLine("  Items & Charms:");
             Console.WriteLine("    geo <amount>         - Add or remove geo");
-            Console.WriteLine("    give <item> [amt]    - Give an ability, key, or collectible");
+            Console.WriteLine("    give <item> [amt]    - Give an ability, key, or item");
             Console.WriteLine("    charm <subcmd>       - Give, equip, or unequip charms");
             Console.WriteLine("  Spawning & Fun:");
-            Console.WriteLine("    spawn <enemy>        - Spawn an enemy or boss near you");
-            Console.WriteLine("    explosion            - Trigger a Belfly-style explosion");
+            Console.WriteLine("    spawn <enemy>        - Spawn an enemy or boss");
+            Console.WriteLine("    explosion            - Trigger an explosion");
             Console.WriteLine("    meow                 - Play a meow and spawn 100 crawlers");
             Console.WriteLine("  Terminal:");
-            Console.WriteLine("    logs [all]           - Show recent logs, errors, and warnings");
-            Console.WriteLine("    clear                - Clear the terminal screen");
-            Console.WriteLine("    help <command>       - Show detailed usage, variations & examples");
+            Console.WriteLine("    logs [all]           - Show recent logs and errors");
+            Console.WriteLine("    clear                - Clear the screen");
+            Console.WriteLine("    help <command>       - Show details and examples for a command");
             Console.WriteLine("    exit / quit          - Close terminal");
         }
 
@@ -639,17 +639,25 @@ namespace HKPracticeToolLauncher
             else if (string.Equals(cmd, "give", StringComparison.OrdinalIgnoreCase))
             {
                 Console.WriteLine("Usage: give <item> [amount]");
-                Console.WriteLine("Items: dash, walljump, doublejump, superdash, shadowdash, acidarmour,");
-                Console.WriteLine("       dreamnail, dreamgate, cyclone, dashslash, greatslash, kingsbrand,");
-                Console.WriteLine("       lantern, trampass, ismastoken, xunflower, godfinder, simplekey,");
-                Console.WriteLine("       citykey, lovekey, slykey, spakey, waterwayskey, whitekey, menderkey,");
-                Console.WriteLine("       paleore, egg, journal, seal, idol, arcaneegg, nailupgrade, voidheart, map, soul");
+                Console.WriteLine("Abilities:    dash, walljump, doublejump, superdash, shadowdash, acidarmour,");
+                Console.WriteLine("              dreamnail, dreamgate, kingsbrand, lantern, trampass, ismastoken,");
+                Console.WriteLine("              xunflower, godfinder, voidheart, map");
+                Console.WriteLine("Nail Arts:    cyclone, dashslash, greatslash");
+                Console.WriteLine("Keys:         simplekey [amt], citykey, lovekey, slykey, spakey,");
+                Console.WriteLine("              waterwayskey, whitekey, menderkey");
+                Console.WriteLine("Collectibles: paleore [amt], egg [amt], journal [amt], seal [amt],");
+                Console.WriteLine("              idol [amt], arcaneegg [amt], nailupgrade <1-4>, soul [bars]");
+                Console.WriteLine("Examples: give dash, give simplekey 3, give nailupgrade 4, give voidheart");
             }
             else if (string.Equals(cmd, "charm", StringComparison.OrdinalIgnoreCase))
             {
                 Console.WriteLine("Usage: charm <give|equip|unequip> <name|id|all>");
-                Console.WriteLine("Updates charms immediately without needing a bench.");
-                Console.WriteLine("Examples: charm give all, charm equip quick slash, charm unequip all");
+                Console.WriteLine("Updates charms right away without a bench.");
+                Console.WriteLine("Variations:");
+                Console.WriteLine("  charm give <name|id|all>     - Unlock charm(s)");
+                Console.WriteLine("  charm equip <name|id|all>    - Unlock and equip charm(s)");
+                Console.WriteLine("  charm unequip <name|id|all>  - Unequip charm(s)");
+                Console.WriteLine("Examples: charm equip all, charm equip quick slash, charm equip 32, charm unequip all");
             }
             else if (string.Equals(cmd, "slash", StringComparison.OrdinalIgnoreCase))
             {
@@ -693,8 +701,9 @@ namespace HKPracticeToolLauncher
             }
             else if (string.Equals(cmd, "logs", StringComparison.OrdinalIgnoreCase))
             {
-                Console.WriteLine("Usage: logs");
-                Console.WriteLine("Shows recent log entries and any errors/warnings.");
+                Console.WriteLine("Usage: logs | logs all");
+                Console.WriteLine("Shows errors, warnings, and recent log entries.");
+                Console.WriteLine("Examples: logs, logs all");
             }
             else
             {
